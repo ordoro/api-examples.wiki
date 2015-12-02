@@ -15,8 +15,9 @@ __Pro Tip!__ If you only care about orders and shipping, you can skip importing 
 
 Each of our built-in integrations is called a cart. A user can add a cart to their account at initial registration or via the settings menu. We automatically sync their data, and the user can begin managing their orders and inventory through Ordoro.
 
-There's no way to add arbitrary cart types to Ordoro, so users can only select from the e-commerce integrations we've developed. If you're developing your own shopping cart integration, you'll need to use the __manual__ cart anytime you need a `cart_id`. This also means customers won't be able to sync their data from the UI.
+There's no way to add arbitrary cart types to Ordoro, so users can only select from the e-commerce integrations we've developed. If you're developing your own shopping cart integration, you'll need to use the __manual__ cart anytime you need a `cart_id`.
 
+__Pro Tip!__ Fetch the __manual__ cart by querying the `cart` endpoint and using the cart that has `vendor==manual`. To wit:
 
 ```sh
 curl --user 'user:pass' https://api.com/cart/ | python -m json.tool
