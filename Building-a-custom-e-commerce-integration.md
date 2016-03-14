@@ -20,7 +20,7 @@ There's no way to add arbitrary cart types to Ordoro, so users can only select f
 __Pro Tip!__ Fetch the __manual__ cart by querying the `cart` endpoint and using the cart that has `vendor==manual`. To wit:
 
 ```sh
-curl --user 'user:pass' https://api.com/cart/ | python -m json.tool
+curl --user 'user:pass' https://api.ordoro.com/cart/ | python -m json.tool
 {
     "cart": [
         {
@@ -60,10 +60,10 @@ __Pro Tip!__ If you need to export inventory levels, you can use `original_sku` 
 __Pro Tip!__ To figure out which products to import, we often fetch the list of products created for a particular cart sorted by the most recently created product. You can then use the `created` date to filter the products you fetch from the e-commerce platform. This prevents you from importing all products each time.
 
 ```sh
-curl --user 'user:pass' 'https://api.com/product/?sort=-created&cart=699&limit=1' | jq '.product[0].created'
+curl --user 'user:pass' 'https://api.ordoro.com/product/?sort=-created&cart=699&limit=1' | jq '.product[0].created'
 "2015-10-28T22:13:58.639790-05:00"
 
-curl https://my-shopping-cart.com/product/?updated_at_min=2015-10-28T22:13:58.639790-05:00
+curl https://api.ordoro.com/product/?updated_at_min=2015-10-28T22:13:58.639790-05:00
 ```
 
 ### Import orders
@@ -71,7 +71,7 @@ curl https://my-shopping-cart.com/product/?updated_at_min=2015-10-28T22:13:58.63
 Users ship orders by creating labels, sending dropshipments, or manually entering tracking numbers. The minimum request needed to create an order is:
 
 ```sh
-curl --user 'user:pass' --header 'Content-Type: application/json' --request POST --data '{"order_id": "1002", "billing_address": {"name": "Sara"}, "shipping_address": {"name": "Jenny"}, "lines": [{"product": {"sku": "goat", "name": "regular goat"}, "quantity": 2}]}' https://api.com/order/
+curl --user 'user:pass' --header 'Content-Type: application/json' --request POST --data '{"order_id": "1002", "billing_address": {"name": "Sara"}, "shipping_address": {"name": "Jenny"}, "lines": [{"product": {"sku": "goat", "name": "regular goat"}, "quantity": 2}]}' https://api.ordoro.com/order/
 ```
 
 Check out [the create order docs](http://docs.ordoro.apiary.io/#reference/order/order/post) for all the params.
@@ -83,10 +83,10 @@ __Pro Tip!__ Many shopping cart APIs allow you to filter by order status which a
 __Pro Tip!__ If filtering by order status isn't feasible, you can filter by `created` date, similar to filtering products.
 
 ```sh
-curl --user 'user:pass' 'https://api.com/order/?sort=-order_date&cart=669&limit=1' | jq '.order[0].created'
+curl --user 'user:pass' 'https://api.ordoro.com/order/?sort=-order_date&cart=669&limit=1' | jq '.order[0].created'
 "2015-10-28T22:14:25.675931-05:00"
 
-curl https://my-shopping-cart.com/order/?order_placed_at_min=2015-10-28T22:14:25.675931-05:00
+curl https://api.ordoro.com/order/?order_placed_at_min=2015-10-28T22:14:25.675931-05:00
 ```
 
 ### Export tracking numbers
@@ -95,7 +95,7 @@ We don't have any notifications (e.g. a webhook) when a user ships an order, so 
 
 To fetch shipments that have been shipped since Oct 1, 2015, you could use the following:
    ```
-   curl --user 'user:pass' 'https://api.com/shipment/?status=shipped&start_date=2015-10-1'
+   curl --user 'user:pass' 'https://api.ordoro.com/shipment/?status=shipped&start_date=2015-10-1'
    {
     "count": 68,
     "limit": 10,
@@ -113,7 +113,7 @@ Ordoro modifies the `available_on_hand` value when an order is received or the p
 You can get a list of products whose `available_on_hand` values have changed:
 
 ```
-curl --user 'user:pass' 'https://api.com/product/?status=needs_sync'
+curl --user 'user:pass' 'https://api.ordoro.com/product/?status=needs_sync'
 {
     "count": 69,
     "limit": 10,
@@ -126,5 +126,5 @@ curl --user 'user:pass' 'https://api.com/product/?status=needs_sync'
 
 Once you've updated the shopping cart with the latest `available_on_hand` values, you'll need to reset the `inventory_changed` field so the product doesn't show up in the `needs_sync` filter:
 ```
-curl --user 'u:p' --header 'content-type:application/json' --request PUT --data '{"inventory_changed":false, "cart":699}' 'https://api.com/product/<sku>/'
+curl --user 'u:p' --header 'content-type:application/json' --request PUT --data '{"inventory_changed":false, "cart":699}' 'https://api.ordoro.com/product/<sku>/'
 ```
