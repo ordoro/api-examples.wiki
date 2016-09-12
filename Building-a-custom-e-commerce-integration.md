@@ -62,8 +62,6 @@ __Pro Tip!__ To figure out which products to import, we often fetch the list of 
 ```sh
 curl --user 'user:pass' 'https://api.ordoro.com/product/?sort=-created&cart=699&limit=1' | jq '.product[0].created'
 "2015-10-28T22:13:58.639790-05:00"
-
-curl https://api.ordoro.com/product/?updated_at_min=2015-10-28T22:13:58.639790-05:00
 ```
 
 ### Import orders
@@ -86,7 +84,7 @@ __Pro Tip!__ If filtering by order status isn't feasible, you can filter by `cre
 curl --user 'user:pass' 'https://api.ordoro.com/order/?sort=-order_date&cart=669&limit=1' | jq '.order[0].created'
 "2015-10-28T22:14:25.675931-05:00"
 
-curl https://api.ordoro.com/order/?order_placed_at_min=2015-10-28T22:14:25.675931-05:00
+curl https://api.ordoro.com/order/?created_after=2015-10-28T22:14:25.675931-05:00
 ```
 
 ### Export tracking numbers
