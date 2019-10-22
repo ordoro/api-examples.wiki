@@ -72,7 +72,7 @@ Users ship orders by creating labels, sending dropshipments, or manually enterin
 curl --user 'user:pass' --header 'Content-Type: application/json' --request POST --data '{"order_id": "1002", "billing_address": {"name": "Sara"}, "shipping_address": {"name": "Jenny"}, "lines": [{"product": {"sku": "goat", "name": "regular goat"}, "quantity": 2}]}' https://api.ordoro.com/order/
 ```
 
-Check out [the create order docs](http://docs.ordoro.apiary.io/#reference/order/order/post) for all the params.
+Check out [the create v3 order docs](https://devapiverson.docs.apiary.io/#reference/order/order/post) for all the params.
 
 __Pro Tip!__ If you need to export tracking numbers, you can use `cart_order_id`, `cart_order_item_id`, and `cart_shipment_id` to store info needed to send data to the cart.
 
@@ -81,27 +81,19 @@ __Pro Tip!__ Many shopping cart APIs allow you to filter by order status which a
 __Pro Tip!__ If filtering by order status isn't feasible, you can filter by `created` date, similar to filtering products.
 
 ```sh
-curl --user 'user:pass' 'https://api.ordoro.com/order/?sort=-order_date&cart=669&limit=1' | jq '.order[0].created'
+curl --user 'user:pass' 'https://api.ordoro.com/v3/order?sort=-order_placed_date&cart=10013&limit=1' | jq '.order[0].created'
 "2015-10-28T22:14:25.675931-05:00"
 
-curl https://api.ordoro.com/order/?created_after=2015-10-28T22:14:25.675931-05:00
+curl https://api.ordoro.com/v3/order?created_after=2015-10-28T22:14:25.675931-05:00
 ```
 
 ### Export tracking numbers
 
-We don't have any notifications (e.g. a webhook) when a user ships an order, so you'll need to fetch all shipped shipments. As a best practice, you should remember the last time you made a call to get shipped shipments so you're only getting shipments that have been newly created. Otherwise, you'll get all shipped shipments which would take awhile if a customer has many shipments.
+We don't have any notifications (e.g. a webhook) when a user ships an order, so you'll need to fetch all shipped orders. As a best practice, you should remember the last time you made a call to get shipped orders so you're only getting orders that have been newly created. Otherwise, you'll get all shipped orders which would take awhile if a customer has many. You can use the order's `shipping_info` to get tracking numbers, carriers, and ship dates.
 
-To fetch shipments that have been shipped since Oct 1, 2015, you could use the following:
+To fetch orders that have been shipped since Oct 1, 2015, you could use the following:
    ```
-   curl --user 'user:pass' 'https://api.ordoro.com/shipment/?status=shipped&start_date=2015-10-1'
-   {
-    "count": 68,
-    "limit": 10,
-    "offset": 0,
-    "shipment": [
-    ...
-    ]
-   }
+   curl https://api.ordoro.com/v3/order?shipped_after=2015-10-1'
    ```
 
 ### Export inventory levels
