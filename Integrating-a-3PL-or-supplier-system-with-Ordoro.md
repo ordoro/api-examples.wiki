@@ -1,35 +1,30 @@
 Get new orders
 ==============
 
-First thing's first, [get the new orders](http://docs.ordoro.apiary.io/#reference/order/order/get) from Ordoro.
+First thing's first, [get the new orders](https://devapiverson.docs.apiary.io/#reference/order/order/get) from Ordoro.
 
 ```bash
-curl --user 'user:pass' https://api.ordoro.com/order/?status=new
+curl --user 'user:pass' https://api.ordoro.com/v3/order?status=awaiting_fulfillment
 ```
 
 __NOTE__ When an Ordoro is received in Ordoro, we automatically adjust the available on hand, which is written to the cart. Available on hand is the physical on hand quantity minus the ordered quantities.
 
-[Create a shipment](http://docs.ordoro.apiary.io/#reference/order/orderorderidcreateshipment/post) for each order, which will change the order status to `in_process`. It will also create a shipment object to which you'll attach your tracking information.
-
-```bash
-curl --user 'user:pass' --header 'content-type: application/json' --request POST https://api.ordoro.com/order/:id/create_shipment/
-```
-
-This will create a shipment object that would fulfill all the lines of the order. If you need to send several shipments for an order, you'll need to [modify the quantity of the shipment lines](http://docs.ordoro.apiary.io/#reference/shipment/shipmentshipmentidlineshipmentlineid/put) of the first shipment created and create additional shipments.
-
-```bash
-curl --user 'user:pass' --header 'content-type: application/json' --data {"quantity": 0} --request PUT https://api.ordoro.com/shipment/:id/line/:line_id
-
-curl --user 'user:pass' --header 'content-type: application/json' --request POST https://api.ordoro.com/order/:id/create_shipment/
-```
-
 Ship stuff
 ==========
 
-Tell Ordoro when you've shipped something by [creating a tracking number](http://docs.ordoro.apiary.io/#reference/shipment/shipmentshipmentidtracking/post). `tracking` and `vendor` are required, all others are optional.
+Tell Ordoro when you've shipped something by [creating a tracking number](https://devapiverson.docs.apiary.io/#reference/order/orderordernumbershippinginfo/post). `tracking_number` and `carrier_name` and `ship_date` are required, all others are optional.
 
 ```bash
-curl --user 'user:pass' --header 'content-type: application/json' --request POST --data {"notify_cart":true,"ship_date":"2015-12-28T17:03:00-06:00","tracking":{"vendor":"other","tracking":"slow","shipping_method":"fast","cost":"5"}} https://api.ordoro.com/shipment/:id/tracking/
+curl --user 'user:pass' --header 'content-type: application/json' --request POST https://api.ordoro.com/v3/order/:id/shipping_info --data '{ 
+    "tracking_number": "1234-lkjd",
+    "cost": 7.00,
+    "ship_date": "2019-10-22T04:05:06.123456-06:00",
+    "shipping_method": "rail",
+    "carrier_name": "DHL",
+    "notify_bill_to": false,
+    "notify_ship_to": true,
+    "notify_cart": true
+}' 
 ```
 
 Once you ship an order, the physical on hand is changed to reflect the amount shipped.
