@@ -103,7 +103,7 @@ Ordoro modifies the `available_on_hand` value when an order is received or the p
 You can get a list of products whose `available_on_hand` values have changed:
 
 ```
-curl --user 'user:pass' 'https://api.ordoro.com/product/?status=needs_sync'
+curl --user 'user:pass' 'https://api.ordoro.com/product/?needs_sync=true&active=true'
 {
     "count": 69,
     "limit": 10,
