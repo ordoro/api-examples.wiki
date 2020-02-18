@@ -15,7 +15,54 @@ __Pro Tip!__ If you only care about orders and shipping, you can skip importing 
 
 Each of our built-in integrations is called a cart. A user can add a cart to their account at initial registration or via the settings menu. We automatically sync their data, and the user can begin managing their orders and inventory through Ordoro.
 
-You may add a `custom_integration` cart to Ordoro, so users can either select from the e-commerce integrations we've developed or one of your own with this cart type. If you're developing your own shopping cart integration, you'll need to use the `custom_integration` cart type anytime you need a `cart_id`.
+You may add a `custom_integration` cart to Ordoro, so users can either select from the e-commerce integrations we've developed or one of your own with this cart type. If you're developing your own shopping cart integration, you'll want to use the corresponding `custom_integration` cart type anytime you need a `cart_id`.
+
+- You can differentiate between actual manual orders created in the UI and the cart that you are syncing via API.
+
+- If you need multiple custom carts connected, you can create carts specific to them to differentiate between them as well.
+
+- Having this cart type versus a manual cart allows you to interact with the channel more like a Ordoro core integrated channel (mostly in the product/inventory region).
+
+
+##### How to create a custom channel type:
+
+`POST https://api.ordoro.com/cart/`
+
+Body:
+```js
+{
+    "type": "custom_integration",
+    "name": "Name of your cart",
+    "autosync_enabled": false
+}
+```
+Returns your CUSTOM_CART_ID as id.
+
+##### Updates when posting an order:
+
+Make sure to specify your cart_id when posting the order.
+
+Example:
+```js
+{
+
+"cart": CUSTOM_CART_ID
+
+}
+```
+
+##### Product interaction updates:
+
+When you create a product in Ordoro that needs to come from the sales channel or just need to connect an already existing product to the sales channel, you will need to specify the cart_id in the POST request.
+
+Example:
+```
+{
+  "sku": "sku",
+  "cart": CUSTOM_CART_ID,
+  "name": "name"
+}
+```
 
 __Pro Tip!__ Fetch the `custom_integration` carts by querying the `cart` endpoint and using the cart that has `vendor==custom_integration`. To wit:
 
