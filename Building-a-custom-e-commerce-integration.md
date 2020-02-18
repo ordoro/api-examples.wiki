@@ -15,27 +15,32 @@ __Pro Tip!__ If you only care about orders and shipping, you can skip importing 
 
 Each of our built-in integrations is called a cart. A user can add a cart to their account at initial registration or via the settings menu. We automatically sync their data, and the user can begin managing their orders and inventory through Ordoro.
 
-There's no way to add arbitrary cart types to Ordoro, so users can only select from the e-commerce integrations we've developed. If you're developing your own shopping cart integration, you'll need to use the __manual__ cart anytime you need a `cart_id`.
+You may add a `custom_integration` cart to Ordoro, so users can either select from the e-commerce integrations we've developed or one of your own with this cart type. If you're developing your own shopping cart integration, you'll need to use the `custom_integration` cart type anytime you need a `cart_id`.
 
-__Pro Tip!__ Fetch the __manual__ cart by querying the `cart` endpoint and using the cart that has `vendor==manual`. To wit:
+__Pro Tip!__ Fetch the `custom_integration` carts by querying the `cart` endpoint and using the cart that has `vendor==custom_integration`. To wit:
 
 ```sh
 curl --user 'user:pass' https://api.ordoro.com/cart/ | python -m json.tool
 {
     "cart": [
         {
-            "_link": "/cart/699/",
+            "_link": "/cart/1/",
+            "archived_date": null,
             "autosync_activities": [],
             "autosync_enabled": true,
-            "cart_download_order_statuses": {},
-            "id": 699,
-            "index": 0,
+            "cart_download_order_statuses": {
+                "order_statuses": []
+            },
+            "default_packing_list_id": null,
+            "id": 1,
+            "index": 4,
             "is_demo": false,
-            "name": "Manual",
+            "name": "Custom cart integration",
             "proxy_requests": false,
-            "vendor": "manual",
+            "v3_migration_date": null,
+            "vendor": "custom_integration",
             "vendor_config": {},
-            "vendor_display": "Manual",
+            "vendor_display": "Custom Integration",
             "worker_machinga": null
         }
     ],
