@@ -53,7 +53,7 @@ In order to manage inventory in Ordoro, you need to load products from the e-com
 curl --user 'user:pass' --header 'Content-Type: application/json' --request POST --data '{"sku": "unique-sku", "name": "displayme"}' https://api.ordoro.com/product/
 ```
 
-Check out [the create product docs](http://docs.ordoro.apiary.io/#reference/product/product/post) for all the params.
+Check out [the create product docs](http://ordoro.docs.apiary.io/#reference/product/product/post) for all the params.
 
 __Pro Tip!__ If you need to export inventory levels, you can use `original_sku` and `variant_sku` to store extra information needed to write data back to the e-commerce platform.
 
