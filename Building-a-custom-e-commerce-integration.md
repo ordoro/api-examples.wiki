@@ -121,7 +121,7 @@ curl --user 'user:pass' 'https://api.ordoro.com/product/?sort=-created&cart=699&
 Users ship orders by creating labels, sending dropshipments, or manually entering tracking numbers. The minimum request needed to create an order is:
 
 ```sh
-curl --user 'user:pass' --header 'Content-Type: application/json' --request POST --data '{"order_id": "1002", "billing_address": {"name": "Sara"}, "shipping_address": {"name": "Jenny"}, "lines": [{"product": {"sku": "goat", "name": "regular goat"}, "quantity": 2}]}' https://api.ordoro.com/order/
+curl --user 'user:pass' --header 'Content-Type: application/json' --request POST --data '{"order_id": "1002", "billing_address": {"name": "Sara"}, "shipping_address": {"name": "Jenny"}, "lines": [{"product": {"sku": "goat", "name": "regular goat"}, "quantity": 2}]}' https://api.ordoro.com/v3/order/
 ```
 
 Check out [the create v3 order docs](https://devapiverson.docs.apiary.io/#reference/order/order/post) for all the params.
