@@ -105,7 +105,7 @@ In order to manage inventory in Ordoro, you need to load products from the e-com
 curl --user 'user:pass' --header 'Content-Type: application/json' --request POST --data '{"sku": "unique-sku", "name": "displayme"}' https://api.ordoro.com/product/
 ```
 
-Check out [the create product docs](http://ordoro.docs.apiary.io/#reference/product/product/post) for all the params.
+Check out [the create product docs](https://docs.ordoro.com/#operation/Product_POST) for all the params.
 
 __Pro Tip!__ If you need to export inventory levels, you can use `original_sku` and `variant_sku` to store extra information needed to write data back to the e-commerce platform.
 
@@ -124,7 +124,7 @@ Users ship orders by creating labels, sending dropshipments, or manually enterin
 curl --user 'user:pass' --header 'Content-Type: application/json' --request POST --data '{"order_id": "1002", "billing_address": {"name": "Sara"}, "shipping_address": {"name": "Jenny"}, "lines": [{"product": {"sku": "goat", "name": "regular goat"}, "quantity": 2}]}' https://api.ordoro.com/v3/order/
 ```
 
-Check out [the create v3 order docs](https://devapiverson.docs.apiary.io/#reference/order/order/post) for all the params.
+Check out [the create order docs](https://docs.ordoro.com/#operation/Order_POST) for all the params.
 
 __Pro Tip!__ If you need to export tracking numbers, you can use `cart_order_id`, `cart_order_item_id`, and `cart_shipment_id` to store info needed to send data to the cart.
 
