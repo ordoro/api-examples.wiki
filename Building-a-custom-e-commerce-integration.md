@@ -56,7 +56,7 @@ Example:
 When you create a product in Ordoro that needs to come from the sales channel or just need to connect an already existing product to the sales channel, you will need to specify the cart_id in the POST request.
 
 Example:
-```
+```js
 {
   "sku": "sku",
   "cart": CUSTOM_CART_ID,
@@ -144,7 +144,7 @@ curl https://api.ordoro.com/v3/order?created_after=2015-10-28T22:14:25.675931-05
 We don't have any notifications (e.g. a webhook) when a user ships an order, so you'll need to fetch all shipped orders. As a best practice, you should remember the last time you made a call to get shipped orders so you're only getting orders that have been newly created. Otherwise, you'll get all shipped orders which would take awhile if a customer has many. You can use the order's `shipping_info` to get tracking numbers, carriers, and ship dates.
 
 To fetch orders that have been shipped since Oct 1, 2015, you could use the following:
-   ```
+   ```sh
    curl https://api.ordoro.com/v3/order?shipped_after=2015-10-1'
    ```
 
@@ -154,7 +154,7 @@ Ordoro modifies the `available_on_hand` value when an order is received or the p
 
 You can get a list of products whose `available_on_hand` values have changed:
 
-```
+```sh
 curl --user 'user:pass' 'https://api.ordoro.com/product/?needs_sync=true&active=true'
 {
     "count": 69,
@@ -167,6 +167,6 @@ curl --user 'user:pass' 'https://api.ordoro.com/product/?needs_sync=true&active=
 ```
 
 Once you've updated the shopping cart with the latest `available_on_hand` values, you'll need to reset the `inventory_changed` field so the product doesn't show up in the `needs_sync` filter:
-```
+```sh
 curl --user 'u:p' --header 'content-type:application/json' --request PUT --data '{"inventory_changed":false, "cart":699}' 'https://api.ordoro.com/product/<sku>/'
 ```
