@@ -7,7 +7,7 @@ First thing's first, [get the new orders](https://devapiverson.docs.apiary.io/#r
 curl --user 'user:pass' https://api.ordoro.com/v3/order?status=awaiting_fulfillment
 ```
 
-__NOTE__ When an Ordoro is received in Ordoro, we automatically adjust the available on hand, which is written to the cart. Available on hand is the physical on hand quantity minus the ordered quantities.
+__NOTE__ When an order is received in Ordoro, we automatically adjust the available on hand, which is written to the cart. Available on hand is the physical on hand quantity minus the ordered quantities.
 
 Ship stuff
 ==========
